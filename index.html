@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToDo App</title>
+    <style>
+        body {
+            background-color:white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .heading {
+            text-align: center;
+            color: #6f4e37;
+        }
+
+        .task-item {
+            background-color: white;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color:#a67b5b;
+            box-shadow: 0 0 10px 1px #ecb176;
+        }
+
+        .todo-container{
+            background-color:grey;
+            width: 500px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px;
+        }
+
+        .add-todo-container{
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .new-task-input {
+            width: 300px;
+            padding: 5px 20px;
+            border-radius: 50px;
+        }
+
+        .add-task-button {
+            background-color:cornflowerblue;
+            color: aliceblue;
+            border: none;
+            padding: 5px 20px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .add-task-button-hover {
+            background-color: beige;
+        }
+    </style>
+</head>
+<body>
+
+<h1 class="heading">My To-Do List</h1>
+
+<div class="todo-container">
+
+    <div class="add-todo-container">
+        <input type="text" class="new-task-input" id="new-task-input" />
+        <button class="add-task-button" onclick="addToDo()">Add</button>
+    </div>
+
+    <div id="todo-container"></div>
+
+</div>
+
+<script>
+    let todoItems = JSON.parse(localStorage.getItem("todoItems")) || [];
+
+    const loadCards = () => {
+        const containerElement = document.getElementById("todo-container");
+        containerElement.innerHTML = "";
+
+        for (const todoItem of todoItems) {
+            containerElement.innerHTML += `
+                <div class="task-item">
+                    <span>${todoItem}</span>
+                    <button onclick="deleteTodo('${todoItem}')">Delete</button>
+                </div>
+            `;
+        }
+    };
+
+    loadCards();
+
+    const addToDo = () => {
+        const newTaskInput = document.getElementById("new-task-input");
+        const newTodo = newTaskInput.value;
+
+        if (newTodo === "") return;
+
+        todoItems.push(newTodo);
+        localStorage.setItem("todoItems", JSON.stringify(todoItems));
+        newTaskInput.value = "";
+        loadCards();
+    };
+
+    const deleteTodo = (task) => {
+        const index = todoItems.indexOf(task);
+        if (index > -1) {
+            todoItems.splice(index, 1);
+            localStorage.setItem("todoItems", JSON.stringify(todoItems));
+            loadCards();
+        }
+    };
+</script>
+
+</body>
+</html>
